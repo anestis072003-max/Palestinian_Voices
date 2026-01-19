@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voices of Palestine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <div id="hope-transition"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">🕊️</span>
+                <span class="logo-text" data-i18n="site_title">Voices of Palestine</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="#events" data-i18n="nav_events">Latest Events</a></li>
+                <li><a href="#stats" data-i18n="nav_facts">Facts & Numbers</a></li>
+                <li><a href="#map" data-i18n="nav_map">Map</a></li>
+                <li><a href="#donate" class="btn-nav" data-i18n="nav_donate">Donate</a></li>
+            </ul>
+            <div class="lang-selector">
+                <span class="material-icons-round">language</span>
+                <select id="lang-switch">
+                    <option value="en">English</option>
+                    <option value="el">Ελληνικά</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-particles"></div>
+        <div class="container hero-content">
+            <h1 id="main-headline" data-i18n="hero_title">Gaza Under Siege</h1>
+            <p id="sub-headline" data-i18n="hero_sub">Every life matters. Every story deserves to be heard.</p>
+            <div class="scroll-icon">
+                <div class="mouse"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker-label"><span class="blink">●</span> LIVE</div>
+        <div class="ticker" id="ticker-content">
+            </div>
+    </div>
+
+    <section id="events">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag news-tag" data-i18n="tag_news">📰 News & Updates</span>
+                <h2 data-i18n="section_events">Latest Events</h2>
+            </div>
+            <div class="grid-3" id="events-grid"></div>
+        </div>
+    </section>
+
+    <section id="voices">
+        <div class="container">
+            <div class="quote-box">
+                <div class="quote-icon">❝</div>
+                <h2 data-i18n="section_voices">Voices from Palestine</h2>
+                <p class="quote-sub" data-i18n="voices_sub">Real stories from real people.</p>
+                
+                <div class="carousel-container">
+                    <button class="carousel-btn prev" id="prev-slide">❮</button>
+                    
+                    <div class="carousel-track-container">
+                        <ul class="carousel-track" id="voices-track">
+                            </ul>
+                    </div>
+                    
+                    <button class="carousel-btn next" id="next-slide">❯</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="container">
+            <h2 data-i18n="section_stats">The Human Cost</h2>
+            <p class="subtitle" data-i18n="stats_sub">Statistics represent real human lives.</p>
+            
+            <h3 class="category-title" data-i18n="cat_casualties">Human Casualties</h3>
+            <div class="grid-4">
+                <div class="stat-card color-red">
+                    <span class="material-icons-round icon-bg">personal_injury</span>
+                    <h3 class="counter" data-target="45000">0</h3>
+                    <p data-i18n="stat_casualties">Casualties</p>
+                    <small>Gaza Health Ministry / WHO</small>
+                </div>
+                <div class="stat-card color-red">
+                    <span class="material-icons-round icon-bg">child_care</span>
+                    <h3 class="counter" data-target="17000">0</h3>
+                    <p data-i18n="stat_children">Children</p>
+                    <small>UNICEF / Save the Children</small>
+                </div>
+                <div class="stat-card color-red">
+                    <span class="material-icons-round icon-bg">woman</span>
+                    <h3 class="counter" data-target="12000">0</h3>
+                    <p data-i18n="stat_women">Women</p>
+                    <small>UN Women</small>
+                </div>
+                <div class="stat-card color-red">
+                    <span class="material-icons-round icon-bg">person_search</span>
+                    <h3 class="counter" data-target="11000">0</h3>
+                    <p data-i18n="stat_missing">Missing</p>
+                    <small>Palestinian Civil Defense</small>
+                </div>
+            </div>
+
+            <h3 class="category-title" data-i18n="cat_access">Humanitarian Access</h3>
+            <div class="grid-4">
+                <div class="stat-card color-blue">
+                    <span class="material-icons-round icon-bg">water_drop</span>
+                    <h3>96%</h3>
+                    <p data-i18n="stat_water">Water Unsafe</p>
+                    <small>Unfit for consumption</small>
+                </div>
+                <div class="stat-card color-orange">
+                    <span class="material-icons-round icon-bg">restaurant</span>
+                    <h3 class="counter" data-target="500000">0</h3>
+                    <p data-i18n="stat_food">Food Insecure</p>
+                    <small>Facing severe hunger</small>
+                </div>
+                <div class="stat-card color-pink">
+                    <span class="material-icons-round icon-bg">local_hospital</span>
+                    <h3>85%</h3>
+                    <p data-i18n="stat_health">No Healthcare</p>
+                    <small>Limited access to aid</small>
+                </div>
+                <div class="stat-card color-green">
+                    <span class="material-icons-round icon-bg">local_shipping</span>
+                    <h3>150</h3>
+                    <p data-i18n="stat_trucks">Aid Trucks Needed</p>
+                    <small>Daily requirements</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="map-section">
+        <div class="container">
+            <h2 data-i18n="section_map">Gaza & The Region</h2>
+            <div class="map-layout">
+                <div id="map"></div>
+                <div class="map-sidebar">
+                    <div class="region-card active" data-loc="gaza">
+                        <h4 data-i18n="loc_gaza">Gaza Strip</h4>
+                        <p data-i18n="loc_gaza_pop">Population: ~2.3 million</p>
+                        <p class="status critical" data-i18n="status_critical">Status: Critical</p>
+                    </div>
+                    <div class="region-card" data-loc="rafah">
+                        <h4 data-i18n="loc_rafah">Rafah Area</h4>
+                        <p data-i18n="loc_rafah_desc">Southern Border</p>
+                        <p class="status warning" data-i18n="status_overcrowded">Status: Overcrowded</p>
+                    </div>
+                    <div class="region-card" data-loc="khan">
+                        <h4 data-i18n="loc_khan">Khan Younis</h4>
+                        <p data-i18n="loc_khan_desc">Central District</p>
+                        <p class="status danger" data-i18n="status_conflict">Status: Conflict Zone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate">
+        <div class="container">
+            <div class="donate-header">
+                <div class="heart-icon">💜</div>
+                <h2 id="donate-title" data-i18n="donate_title">Make a Difference</h2>
+                <p data-i18n="donate_sub">Your support brings hope to those who need it most</p>
+            </div>
+
+            <div class="donate-grid">
+                <div class="donate-form-card">
+                    <h3 data-i18n="donate_symbolic">Symbolic Donation</h3>
+                    <form id="donation-form">
+                        <label data-i18n="label_name">Your Name</label>
+                        <input type="text" id="input-name" required>
+                        <label data-i18n="label_email">Email Address</label>
+                        <input type="email" id="input-email" required>
+                        <label data-i18n="label_amount">Donation Amount</label>
+                        <div class="amount-grid">
+                            <button type="button" class="amt-btn active" data-val="50">€50</button>
+                            <button type="button" class="amt-btn" data-val="100">€100</button>
+                            <button type="button" class="amt-btn" data-val="250">€250</button>
+                        </div>
+                        <input type="number" id="custom-amt" placeholder="...">
+                        <button type="submit" class="donate-submit-btn" data-i18n="btn_complete">Complete Donation</button>
+                    </form>
+                </div>
+
+                <div class="verified-orgs">
+                    <h3 data-i18n="orgs_title">Verified Organizations</h3>
+                    <div class="org-item">
+                        <div class="org-icon">🇺🇳</div>
+                        <div><strong>UNRWA</strong></div>
+                    </div>
+                    <div class="org-item">
+                        <div class="org-icon">⚕️</div>
+                        <div><strong>MSF</strong></div>
+                    </div>
+                    <div class="impact-box">
+                        <p data-i18n="impact_text">Every contribution matters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="success-screen" class="hidden">
+        <div class="success-content">
+            <div class="check-icon">✓</div>
+            <h1 data-i18n="success_title">Thank You</h1>
+            <p data-i18n="success_sub">With your help, hope grows.</p>
+            <div class="nature-deco">🌿 🌱 🍃</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Voices of Palestine.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
